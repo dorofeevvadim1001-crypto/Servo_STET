@@ -1,0 +1,28 @@
+// Servo_STET.h
+
+#ifndef _Servo_STET_h
+#define _Servo_STET_h
+
+#if defined(ARDUINO) && ARDUINO >= 100
+	#include "arduino.h"
+#else
+	#include "WProgram.h"
+#endif
+
+class Servo_STET {
+private:
+	int pin = 0;
+	bool flag = 0;
+	unsigned long timer_mic = 0;
+	unsigned long timer_mill = 0;
+
+	long map_cust(long value, long minStart, long maxStart, long minFin, long maxFin);
+
+public:
+	void attach(int pin);
+	void write(int angle);
+};
+
+
+#endif
+

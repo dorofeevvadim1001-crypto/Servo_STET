@@ -1,0 +1,41 @@
+// 
+// 
+// 
+
+#include "Servo_STET.h"
+
+long Servo_STET::map_cust(long value, long minStart, long maxStart, long minFin, long maxFin){
+
+	long Fin = ((value - minStart)) * (maxFin - minFin) / (maxStart - minStart) + minFin;
+	return Fin;
+}
+
+void Servo_STET::attach(int pin) {
+	this->pin = pin;
+	pinMode(pin, OUTPUT);
+	flag = 1;
+}
+
+void Servo_STET::write(int angle) {
+	if (!flag) {
+		Serial.println("'Servo_STET': please pointers a pin");
+	}
+	else {
+		int dura = map(angle, 0, 180, 544, 2400);
+
+		if (millis() - timer_mill > 20) {
+			timer_mill = millis();
+			timer_mic = micros();
+			digitalWrite(pin, HIGH);
+
+		}
+
+
+		if (digitalRead(pin) == HIGH && micros() - timer_mic > dura) {
+			digitalWrite(pin, LOW);
+
+		}
+
+	}
+}
+
