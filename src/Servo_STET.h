@@ -11,9 +11,11 @@
 
 class Servo_STET {
 private:
+    int last_angle = 0;
 	int pin = 0;
     bool flag_state = false;
 	bool flag_pin = false;
+    unsigned long dura = 0;
 	unsigned long timer_mic = 0;
 	unsigned long timer_mill = 0;
 
