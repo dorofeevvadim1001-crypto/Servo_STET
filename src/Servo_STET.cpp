@@ -13,7 +13,7 @@ long Servo_STET::map_cust(long value, long minStart, long maxStart, long minFin,
 void Servo_STET::attach(int pin) {
 	this->pin = pin;
 	pinMode(pin, OUTPUT);
-	flag = 1;
+	flag_pin = 1;
 }
 
 void Servo_STET::write(int angle) {
