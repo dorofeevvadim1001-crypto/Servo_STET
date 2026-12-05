@@ -4,7 +4,7 @@
 
 #include "Servo_STET.h"
 
-long Servo_STET::map_cust(long value, long minStart, long maxStart, long minFin, long maxFin){
+long Servo_STET::map_cust(const long& value, const long& minStart, const long& maxStart, const long& minFin, const long& maxFin){
 
 	long Fin = ((value - minStart)) * (maxFin - minFin) / (maxStart - minStart) + minFin;
 	return Fin;
