@@ -27,11 +27,14 @@ void Servo_STET::write(int angle) {
 			timer_mill = millis();
 			timer_mic = micros();
 			digitalWrite(pin, HIGH);
+			flag_state = true;
 
 		}
 
 
-		if (digitalRead(pin) == HIGH && micros() - timer_mic > dura) {
+		if (flag_state && micros() - timer_mic > dura) {
+
+			flag_state = false;
 			digitalWrite(pin, LOW);
 
 		}
