@@ -23,8 +23,9 @@ void Servo_STET::write(int angle) {
 	else {
 
 		if(angle != last_angle){
-		unsigned long dura = map_cust(angle, 0, 180, 544, 2400);
-
+		    dura = map_cust(angle, 0, 180, 544, 2400);
+			last_angle = angle;
+		}
 		if (millis() - timer_mill > 20) {
 			timer_mill = millis();
 			timer_mic = micros();
@@ -40,9 +41,9 @@ void Servo_STET::write(int angle) {
 			digitalWrite(pin, LOW);
 
 		}
-			last_angle = angle;
+			
 		
-		}
+		
 
 	}
 }
