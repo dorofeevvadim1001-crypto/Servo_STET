@@ -19,7 +19,7 @@ private:
 	unsigned long timer_mic = 0;
 	unsigned long timer_mill = 0;
 
-	long map_cust(long value, long minStart, long maxStart, long minFin, long maxFin);
+	long map_cust(const long& value, const long& minStart, const long& maxStart, const long& minFin, const long& maxFin);
 
 public:
 	void attach(int pin);
