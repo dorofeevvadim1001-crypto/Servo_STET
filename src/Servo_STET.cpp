@@ -21,7 +21,7 @@ void Servo_STET::write(int angle) {
 		Serial.println("'Servo_STET': please pointers a pin");
 	}
 	else {
-		int dura = map(angle, 0, 180, 544, 2400);
+		int dura = map_cust(angle, 0, 180, 544, 2400);
 
 		if (millis() - timer_mill > 20) {
 			timer_mill = millis();
