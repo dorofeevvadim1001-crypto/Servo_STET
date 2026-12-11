@@ -24,6 +24,8 @@ private:
 public:
 	void attach(int pin);
 	void write(int angle);
+	void write(int angle, int speed);
+	void tick();
 };
 
 
