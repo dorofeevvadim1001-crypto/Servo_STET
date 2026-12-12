@@ -1,10 +1,6 @@
-// 
-// 
-// 
-
 #include "Servo_STET.h"
 
-long Servo_STET::map_cust(const long& value, const long& minStart, const long& maxStart, const long& minFin, const long& maxFin){
+long Servo_STET::map_cust(const long& value, const long& minStart, const long& maxStart, const long& minFin, const long& maxFin) {
 
 	long Fin = ((value - minStart)) * (maxFin - minFin) / (maxStart - minStart) + minFin;
 	return Fin;
@@ -17,15 +13,80 @@ void Servo_STET::attach(int pin) {
 }
 
 void Servo_STET::write(int angle) {
+
+	this->angle = constrain(angle, 0, 180);
+
 	if (!flag_pin) {
 		Serial.println("'Servo_STET': please pointers a pin");
 	}
 	else {
 
-		if(angle != last_angle){
-		    dura = map_cust(angle, 0, 180, 544, 2400);
-			last_angle = angle;
+
+		flag_smooth = false;
+
+		if (this->angle != last_angle) {
+			target_dura = map_cust(this->angle, 0, 180, 544, 2400);
+			last_angle = this->angle;
 		}
+
+
+	}
+}
+
+void Servo_STET::write(int angle, int speed) {
+
+
+	this->angle = constrain(angle, 0, 180);
+	speed = constrain(speed, 0, 200);
+
+
+	if (!flag_pin) {
+		Serial.println("'Servo_STET': please pointers a pin");
+	}
+	else if (speed <= 0) {
+		return;
+	}
+	else {
+
+		if (this->angle != last_angle) {
+			target_dura = map_cust(this->angle, 0, 180, 544, 2400);
+			last_angle = this->angle;
+		}
+
+		freq = 1000 / speed;
+
+		flag_smooth = true;
+
+	}
+}
+
+
+void Servo_STET::tick() {
+	if (!flag_pin) return;
+	else {
+		if (flag_smooth) {
+
+
+			if (millis() - timer >= freq && dura != target_dura) {
+
+				if (target_dura < dura) {
+
+					dura = constrain(dura -= 10, target_dura, 2400);
+				}
+
+				if (target_dura > dura) {
+
+					dura = constrain(dura += 10, 544, target_dura);
+				}
+
+				timer = millis();
+			}
+
+		}
+		else {
+			dura = target_dura;
+		}
+
 		if (millis() - timer_mill > 20) {
 			timer_mill = millis();
 			timer_mic = micros();
@@ -41,10 +102,7 @@ void Servo_STET::write(int angle) {
 			digitalWrite(pin, LOW);
 
 		}
-			
-		
-		
+
 
 	}
 }
-
