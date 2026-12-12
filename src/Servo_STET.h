@@ -4,18 +4,23 @@
 #define _Servo_STET_h
 
 #if defined(ARDUINO) && ARDUINO >= 100
-	#include "arduino.h"
+#include "arduino.h"
 #else
-	#include "WProgram.h"
+#include "WProgram.h"
 #endif
 
 class Servo_STET {
 private:
-    int last_angle = 0;
+	int angle = 0;
+	int last_angle = -1;
 	int pin = 0;
-    bool flag_state = false;
+	int freq = 0;
+	bool flag_state = false;
 	bool flag_pin = false;
-    unsigned long dura = 544;
+	bool flag_smooth = false;
+	unsigned long target_dura = 544;
+	unsigned long dura = 544;
+	unsigned long timer = 0;
 	unsigned long timer_mic = 0;
 	unsigned long timer_mill = 0;
 
