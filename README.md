@@ -29,7 +29,7 @@ int angle = 0;
 unsigned long t = 0;
 
 void setup() {
-  servo.attach(9); // Подключаем сервопривод к 9 пину
+  servo.attach(3); // Подключаем сервопривод к 9 пину
 }
 
 void loop() {
@@ -40,8 +40,10 @@ void loop() {
     if (angle > 180) angle = 0;
   }
 
-  // Вызываем постоянно для генерации управляющих импульсов
-  servo.write(angle);
+  
+  servo.write(angle); //Обновляем угол
+
+  servo.tick();  //Вызывается постоянно для генерации импульсов
 }
 ```
 
