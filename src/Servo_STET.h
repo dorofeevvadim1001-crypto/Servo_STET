@@ -1,4 +1,4 @@
-// Servo_STET.h
+// Serv1o_STET.h
 
 #ifndef _Servo_STET_h
 #define _Servo_STET_h
@@ -30,6 +30,8 @@ public:
 	void attach(int pin);
 	void write(int angle);
 	void write(int angle, int speed);
+    int read();
+    void isReady();
 	void tick();
 };
 
