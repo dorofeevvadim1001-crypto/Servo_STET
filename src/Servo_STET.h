@@ -31,7 +31,7 @@ public:
 	void write(int angle);
 	void write(int angle, int speed);
     int read();
-    void isReady();
+    bool isReady();
 	void tick();
 };
 
