@@ -106,3 +106,5 @@ void Servo_STET::tick() {
 
 	}
 }
+int Servo_STET::read(){}
+bool Servo_STET::isReady(){}
