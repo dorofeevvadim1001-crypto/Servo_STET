@@ -2,8 +2,8 @@
 
  - [x] Метод tick()
  - [x] Перегрузка write(int angle, int speed)
- - [ ] Метод isReady()
- - [ ] Метод read()
+ - [x] Метод isReady()
+ - [x] Метод read()
 
 ## Исправить:
 
