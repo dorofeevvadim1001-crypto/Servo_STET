@@ -108,8 +108,8 @@ void Servo_STET::tick() {
 }
 
 int Servo_STET::read(){
-	int res = ((dura - 544)) * (180 - 0) / (2400 - 544) + 544;
-	return res;
+	int res = 0;
+	return res = ((dura - 544)) * (180 - 0) / (2400 - 544) + 544;
 }
 
 bool Servo_STET::isReady(){
